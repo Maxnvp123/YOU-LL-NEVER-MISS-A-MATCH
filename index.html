@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YNMAM — You'll Never Miss A Match | Liverpool FC Post-Match Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Real-Life Anfield Stadium Backdrop & Atmospheric Overlay -->
+  <div class="anfield-bg-backdrop" aria-hidden="true"></div>
+
+  <!-- Top Heritage Ticker -->
+  <div class="heritage-ribbon">
+    <div class="container ribbon-inner">
+      <div class="ribbon-left">
+        <span class="ribbon-dot"></span>
+        <span>ANFIELD MATCHDAY ANALYTICS • 2026/27 SEASON</span>
+      </div>
+      <div class="ribbon-center">YOU'LL NEVER MISS A MATCH • YNWA</div>
+      <div class="ribbon-right">
+        <span class="demo-pill">Real Match Data • Last 5 Matches</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-wrap">
+        <!-- Custom Liverpool Inspired Liver Bird Shield SVG -->
+        <div class="club-crest" title="YNMAM — Liverpool FC Crest Motif">
+          <svg viewBox="0 0 120 144" class="crest-svg" role="img" aria-label="YNMAM Liverpool FC inspired crest">
+            <defs>
+              <linearGradient id="lfcRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#D91434" />
+                <stop offset="100%" stop-color="#8E0B20" />
+              </linearGradient>
+            </defs>
+            <!-- Outer Shield -->
+            <path d="M12 18 L60 6 L108 18 L108 76 C108 110 86 130 60 138 C34 130 12 110 12 76 Z" fill="#FFFFFF" stroke="#C8102E" stroke-width="4" />
+            <!-- Inner Crimson Shield -->
+            <path d="M19 24 L60 14 L101 24 L101 75 C101 104 82 121 60 129 C38 121 19 104 19 75 Z" fill="url(#lfcRedGrad)" />
+            <!-- Shankly Arch Top Ribbon -->
+            <path d="M24 34 Q60 20 96 34" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.7" />
+            <text x="60" y="34" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-size="10" font-weight="800" letter-spacing="1.6">L.F.C • 1892</text>
+            <!-- Stylized Liver Bird Silhouette -->
+            <g fill="#FFFFFF" transform="translate(60,76)">
+              <!-- Wing Left -->
+              <path d="M-3 -6 C-16 -22 -29 -24 -32 -14 C-24 -12 -18 -7 -12 2 C-22 -4 -29 -3 -30 4 C-21 5 -13 8 -6 14 Z" />
+              <!-- Wing Right -->
+              <path d="M3 -6 C16 -22 29 -24 32 -14 C24 -12 18 -7 12 2 C22 -4 29 -3 30 4 C21 5 13 8 6 14 Z" />
+              <!-- Body & Tail -->
+              <path d="M0 -24 C4 -24 7 -20 6 -15 L12 -14 C10 -12 8 -11 6 -11 C7 -2 8 9 5 22 L11 31 L0 26 L-11 31 L-5 22 C-8 9 -7 -2 -6 -11 C-9 -12 -13 -14 -15 -16 C-11 -17 -8 -16 -5 -15 C-6 -20 -4 -24 0 -24 Z" />
+              <!-- Liverwort Sprig in Beak -->
+              <path d="M-13 -16 C-18 -19 -20 -16 -17 -13 M-14 -15 C-18 -14 -19 -11 -15 -10" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+            <!-- Eternal Flames Left & Right -->
+            <path d="M27 100 C25 94 29 90 28 85 C32 89 34 94 31 100 Z" fill="#FFFFFF" opacity="0.9" />
+            <path d="M93 100 C95 94 91 90 92 85 C88 89 86 94 89 100 Z" fill="#FFFFFF" opacity="0.9" />
+            <!-- Bottom Motto -->
+            <text x="60" y="119" text-anchor="middle" fill="#FFFFFF" font-family="Barlow Condensed, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.2">YNMAM</text>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-kicker">YOU'LL NEVER MISS A MATCH</div>
+          <h1 class="brand-title"><span class="brand-wordmark">YN<span>MAM</span></span> <span class="brand-sub-tag">LFC POST-MATCH HUB</span></h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="mode-switch" role="tablist" aria-label="Statistics view mode">
+          <button class="mode-btn active" data-mode="match" role="tab" aria-selected="true">Match View</button>
+          <button class="mode-btn" data-mode="season" role="tab" aria-selected="false">5-Match Summary</button>
+        </div>
+        <button class="btn btn-outline-red" id="openCompareBtn">
+          <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Compare</span>
+        </button>
+        <button class="btn btn-primary-red" id="openUpdateBtn">
+          <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 4v16m8-8H4" stroke-linecap="round" />
+          </svg>
+          <span>Update Stats</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Match Selector Strip -->
+    <section class="match-selector-section" aria-label="Select match">
+      <div class="section-heading-row stadium-heading-row">
+        <div>
+          <span class="eyebrow eyebrow-light">RECENT MATCH HISTORY</span>
+          <h2 class="section-title section-title-light">Select a match to explore detailed player stats</h2>
+        </div>
+        <div class="form-guide" id="formGuide"></div>
+      </div>
+      <div class="match-cards-grid" id="matchSelectorGrid"></div>
+    </section>
+
+    <!-- Match Hero / Season Overview Banner -->
+    <section class="hero-banner" id="heroBanner">
+      <!-- Shankly Gates Decorative Arch SVG Watermark -->
+      <svg class="shankly-watermark" viewBox="0 0 420 220" aria-hidden="true">
+        <path d="M20 215 L20 115 C20 55 110 25 210 25 C310 25 400 55 400 115 L400 215" fill="none" stroke="currentColor" stroke-width="2.5" />
+        <path d="M55 215 L55 122 C55 75 125 50 210 50 C295 50 365 75 365 122 L365 215" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M210 10 L210 215 M120 45 L120 215 M300 45 L300 215 M85 75 L85 215 M335 75 L335 215" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+        <text x="210" y="42" text-anchor="middle" fill="currentColor" font-family="Barlow Condensed, sans-serif" font-size="14" font-weight="700" letter-spacing="3">YOU'LL NEVER WALK ALONE</text>
+      </svg>
+
+      <div class="hero-content" id="heroContent">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Key Highlights / Top Performers Strip -->
+    <section class="leaders-grid" id="leadersGrid" aria-label="Top performers"></section>
+
+    <!-- Tactical Pitch + Match Events (Shown in Match Mode) -->
+    <section class="tactical-section" id="tacticalSection">
+      <div class="tactical-grid">
+        <!-- Left: Tactical Pitch -->
+        <div class="panel pitch-panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">STARTING XI &amp; ON-PITCH RATINGS</span>
+              <h3 class="panel-title">Tactical Formation <span class="badge-red" id="formationBadge">4-2-3-1</span></h3>
+            </div>
+            <span class="hint-text">Click a player to view full profile</span>
+          </div>
+
+          <div class="pitch-wrapper">
+            <div class="anfield-pitch" id="tacticalPitch">
+              <!-- Pitch Markings SVG -->
+              <svg class="pitch-lines" viewBox="0 0 100 130" preserveAspectRatio="none" aria-hidden="true">
+                <!-- Mowed Anfield Grass Stripes -->
+                <rect x="0" y="0" width="100" height="13" fill="#6BCB4B" opacity="0.16" />
+                <rect x="0" y="13" width="100" height="13" fill="#174518" opacity="0.16" />
+                <rect x="0" y="26" width="100" height="13" fill="#6BCB4B" opacity="0.16" />
+                <rect x="0" y="39" width="100" height="13" fill="#174518" opacity="0.16" />
+                <rect x="0" y="52" width="100" height="13" fill="#6BCB4B" opacity="0.16" />
+                <rect x="0" y="65" width="100" height="13" fill="#174518" opacity="0.16" />
+                <rect x="0" y="78" width="100" height="13" fill="#6BCB4B" opacity="0.16" />
+                <rect x="0" y="91" width="100" height="13" fill="#174518" opacity="0.16" />
+                <rect x="0" y="104" width="100" height="13" fill="#6BCB4B" opacity="0.16" />
+                <rect x="0" y="117" width="100" height="13" fill="#174518" opacity="0.16" />
+                <!-- Outer border & corner arcs -->
+                <rect x="3" y="3" width="94" height="124" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.65" />
+                <path d="M3 5.5 A2.5 2.5 0 0 0 5.5 3 M94.5 3 A2.5 2.5 0 0 0 97 5.5 M3 124.5 A2.5 2.5 0 0 1 5.5 127 M94.5 127 A2.5 2.5 0 0 1 97 124.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="0.55" />
+                <!-- Halfway line & center circle -->
+                <line x1="3" y1="65" x2="97" y2="65" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.65" />
+                <circle cx="50" cy="65" r="11" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.65" />
+                <circle cx="50" cy="65" r="0.9" fill="#FFFFFF" fill-opacity="0.85" />
+                <!-- Top Penalty Box (Attacking goal) -->
+                <rect x="43" y="1.2" width="14" height="1.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="0.55" />
+                <rect x="23" y="3" width="54" height="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.65" />
+                <rect x="36" y="3" width="28" height="7" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.65" />
+                <circle cx="50" cy="15" r="0.75" fill="#FFFFFF" fill-opacity="0.85" />
+                <path d="M40 21 A11 11 0 0 0 60 21" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.6" />
+                <!-- Bottom Penalty Box (Liverpool goal) -->
+                <rect x="43" y="127" width="14" height="1.8" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="0.55" />
+                <rect x="23" y="109" width="54" height="18" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.65" />
+                <rect x="36" y="120" width="28" height="7" fill="none" stroke="#FFFFFF" stroke-opacity="0.72" stroke-width="0.65" />
+                <circle cx="50" cy="115" r="0.75" fill="#FFFFFF" fill-opacity="0.85" />
+                <path d="M40 109 A11 11 0 0 1 60 109" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.6" />
+              </svg>
+              <div class="pitch-nodes" id="pitchNodes"></div>
+            </div>
+          </div>
+
+          <div class="bench-section">
+            <div class="bench-title">Substitutes Used</div>
+            <div class="bench-list" id="benchList"></div>
+          </div>
+        </div>
+
+        <!-- Right: Match Stats & Timeline -->
+        <div class="panel match-detail-panel">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">TEAM PERFORMANCE BREAKDOWN</span>
+              <h3 class="panel-title">Match Stats &amp; Key Events</h3>
+            </div>
+          </div>
+
+          <div class="team-bars" id="teamStatsBars"></div>
+
+          <div class="events-divider">
+            <span>MATCH TIMELINE</span>
+          </div>
+          <div class="timeline-list" id="matchTimeline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Squad Stats Explorer -->
+    <section class="panel stats-explorer-panel" aria-label="Player statistics table">
+      <div class="explorer-top">
+        <div>
+          <span class="eyebrow">INDIVIDUAL PLAYER METRICS</span>
+          <h3 class="panel-title" id="explorerTitle">Match Ratings &amp; Player Statistics</h3>
+        </div>
+
+        <div class="explorer-controls">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" class="icon-sm" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+            </svg>
+            <input type="text" id="playerSearchInput" placeholder="Search name or shirt #..." aria-label="Search player" />
+          </div>
+
+          <div class="view-toggle" role="group" aria-label="Display view">
+            <button class="view-btn active" data-view="table">Table View</button>
+            <button class="view-btn" data-view="cards">Player Cards</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="position-tabs" id="positionTabs">
+          <button class="pos-tab active" data-pos="ALL">All</button>
+          <button class="pos-tab" data-pos="GK">Goalkeepers</button>
+          <button class="pos-tab" data-pos="DEF">Defenders</button>
+          <button class="pos-tab" data-pos="MID">Midfielders</button>
+          <button class="pos-tab" data-pos="FWD">Forwards</button>
+        </div>
+
+        <div class="sort-control">
+          <label for="sortSelect">Sort by:</label>
+          <select id="sortSelect">
+            <option value="rating">Match Rating</option>
+            <option value="goals">Goals</option>
+            <option value="assists">Assists</option>
+            <option value="xg">xG (Expected Goals)</option>
+            <option value="keyPasses">Key Passes</option>
+            <option value="progressivePasses">Progressive Passes</option>
+            <option value="passAccuracy">Pass Accuracy (%)</option>
+            <option value="tackles">Tackles &amp; Interceptions</option>
+            <option value="distanceKm">Distance Covered (km)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="playerStatsContainer"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="footer-crest-dot"></span>
+        <span><strong>YNMAM</strong> (You'll Never Miss A Match) — Liverpool FC Post-Match Player Analytics (Last 5 Real Matches — Nov/Dec 2026).</span>
+      </div>
+      <div class="footer-motto">YOU'LL NEVER WALK ALONE</div>
+    </div>
+  </footer>
+
+  <!-- Player Detail Slide-over Drawer -->
+  <div class="drawer-backdrop" id="playerDrawerBackdrop" aria-hidden="true">
+    <aside class="player-drawer" id="playerDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerPlayerName">
+      <button class="drawer-close" id="closeDrawerBtn" aria-label="Close player profile">✕</button>
+      <div id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Compare Players Modal -->
+  <div class="modal-backdrop" id="compareModalBackdrop" aria-hidden="true">
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">HEAD-TO-HEAD ANALYSIS</span>
+          <h3 class="panel-title" id="compareModalTitle">Compare 2 Liverpool Players</h3>
+        </div>
+        <button class="drawer-close static" id="closeCompareBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Quick Post-Match Update Modal -->
+  <div class="modal-backdrop" id="updateModalBackdrop" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="updateModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow">POST-MATCH WORKFLOW SIMULATION</span>
+          <h3 class="panel-title" id="updateModalTitle">Quick Post-Match Player Stats Update</h3>
+        </div>
+        <button class="drawer-close static" id="closeUpdateBtn" aria-label="Close">✕</button>
+      </div>
+      <form class="modal-body update-form" id="quickUpdateForm">
+        <p class="form-desc">Edit the stats below to test post-match player updates (changes reflect immediately across the dashboard).</p>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="updMatchSelect">Match</label>
+            <select id="updMatchSelect"></select>
+          </div>
+          <div class="form-group">
+            <label for="updPlayerSelect">Player</label>
+            <select id="updPlayerSelect"></select>
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="updRating">Rating (1 - 10)</label>
+            <input type="number" id="updRating" step="0.1" min="1" max="10" required />
+          </div>
+          <div class="form-group">
+            <label for="updGoals">Goals</label>
+            <input type="number" id="updGoals" min="0" max="10" required />
+          </div>
+          <div class="form-group">
+            <label for="updAssists">Assists</label>
+            <input type="number" id="updAssists" min="0" max="10" required />
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="updKeyPasses">Key Passes</label>
+            <input type="number" id="updKeyPasses" min="0" max="20" required />
+          </div>
+          <div class="form-group">
+            <label for="updTackles">Tackles</label>
+            <input type="number" id="updTackles" min="0" max="20" required />
+          </div>
+          <div class="form-group">
+            <label for="updPassAcc">Pass Accuracy (%)</label>
+            <input type="number" id="updPassAcc" min="0" max="100" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="updNote">Post-Match Analyst Note</label>
+          <textarea id="updNote" rows="2" placeholder="Enter tactical notes on the player's performance..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-red" id="cancelUpdateBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary-red">Save &amp; Update Stats</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toastNotice" role="status" aria-live="polite"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
