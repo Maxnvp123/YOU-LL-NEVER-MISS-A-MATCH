@@ -1,0 +1,13 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Environment secrets
+.env
+.env.local
+.env.*.local
+
+# OS / Editor / TS cache
+.DS_Store
+*.log
+*.tsbuildinfo
